@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CampusPulse</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .sidebar-link.active { background: rgba(255, 255, 255, 0.1); border-left: 4px solid #3b82f6; color: white; }
+        .custom-scrollbar::-webkit-scrollbar { height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans">
+
+    <div class="fixed left-0 top-0 h-full w-64 bg-slate-900 text-white p-6 z-50">
+        <div class="text-xl font-bold mb-10 flex items-center px-2">
+            <i class="fas fa-university mr-3 text-blue-400"></i> CampusPulse
+        </div>
+        
+        <p class="text-xs uppercase text-slate-500 font-bold mb-4 px-2 tracking-wider">Menu</p>
+        <nav class="space-y-2" id="sidebar-nav">
+            <button onclick="showView('dashboard')" id="btn-dashboard" class="sidebar-link active w-full flex items-center p-3 rounded-lg hover:bg-slate-800 transition text-slate-400">
+                <i class="fas fa-th-large mr-3 w-5"></i> Dashboard
+            </button>
+            <button onclick="showView('all-events')" id="btn-all-events" class="sidebar-link w-full flex items-center p-3 rounded-lg hover:bg-slate-800 transition text-slate-400">
+                <i class="fas fa-calendar-alt mr-3 w-5"></i> All Events
+            </button>
+            <button onclick="showView('my-events')" id="btn-my-events" class="sidebar-link w-full flex items-center p-3 rounded-lg hover:bg-slate-800 transition text-slate-400">
+                <i class="fas fa-bookmark mr-3 w-5"></i> My Events
+            </button>
+            <button onclick="showView('profile')" id="btn-profile" class="sidebar-link w-full flex items-center p-3 rounded-lg hover:bg-slate-800 transition text-slate-400 border-t border-slate-800 pt-5 mt-5">
+                <i class="fas fa-user-circle mr-3 w-5"></i> Profile
+            </button>
+
+            <!-- ✅ Logout now links back to login.html -->
+            <a href="login.html" class="flex items-center p-3 rounded-lg text-red-400 hover:bg-red-900/20 transition mt-2">
+                <i class="fas fa-sign-out-alt mr-3 w-5"></i> Logout
+            </a>
+        </nav>
+    </div>
+
+    <div class="ml-64 p-8">
+        
+        <header class="flex justify-between items-center mb-10">
+            <div>
+                <h2 id="view-title" class="text-2xl font-bold text-slate-800">Welcome, Student 👋</h2>
+                <p id="view-subtitle" class="text-slate-500 text-sm">Check out what's happening on campus today.</p>
+            </div>
+            <div class="flex items-center space-x-6">
+                <div class="flex items-center space-x-3 border-l pl-6">
+                    <div class="text-right">
+                        <p class="text-sm font-bold text-slate-700">Pratyush Kumar</p>
+                        <p class="text-xs text-slate-500">2026CS101</p>
+                    </div>
+                    <div class="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">PK</div>
+                </div>
+            </div>
+        </header>
+
+        <div id="view-dashboard" class="content-view space-y-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div onclick="showView('all-events')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center cursor-pointer hover:border-blue-300 transition">
+                    <h3 class="text-3xl font-black text-slate-800">10</h3>
+                    <p class="text-slate-500 font-medium">Total Events</p>
+                </div>
+                <div onclick="showView('my-events')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center cursor-pointer hover:border-blue-300 transition">
+                    <h3 class="text-3xl font-black text-blue-600">5</h3>
+                    <p class="text-slate-500 font-medium">Registered</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center">
+                    <h3 class="text-3xl font-black text-orange-500">3</h3>
+                    <p class="text-slate-500 font-medium">Upcoming</p>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold mb-4 text-slate-800">Quick Register</h3>
+                <div class="flex space-x-6 overflow-x-auto pb-4 custom-scrollbar">
+                    <div class="min-w-[280px] bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+                        <div class="bg-blue-50 text-blue-600 text-[10px] font-bold uppercase px-2 py-1 rounded w-fit mb-3">Cultural</div>
+                        <h4 class="font-bold text-slate-800">Folk Dance Night</h4>
+                        <p class="text-slate-500 text-xs mb-4">10 April, 2026</p>
+                        <button class="w-full bg-blue-500 text-white font-bold py-2 rounded-lg hover:bg-blue-600 transition">Register</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-all-events" class="content-view hidden">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+                    <div class="bg-green-50 text-green-600 text-[10px] font-bold uppercase px-2 py-1 rounded w-fit mb-3">Sports</div>
+                    <h4 class="font-bold text-slate-800">Cricket Championship</h4>
+                    <p class="text-slate-500 text-xs mb-4">15 April, 2026</p>
+                    <button class="w-full bg-blue-500 text-white font-bold py-2 rounded-lg">Register Now</button>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+                    <div class="bg-purple-50 text-purple-600 text-[10px] font-bold uppercase px-2 py-1 rounded w-fit mb-3">Tech</div>
+                    <h4 class="font-bold text-slate-800">Hackathon 2.0</h4>
+                    <p class="text-slate-500 text-xs mb-4">18 April, 2026</p>
+                    <button class="w-full bg-blue-500 text-white font-bold py-2 rounded-lg">Register Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-my-events" class="content-view hidden">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-50 text-slate-400 text-xs uppercase font-bold">
+                        <tr>
+                            <th class="px-6 py-4">Event Name</th>
+                            <th class="px-6 py-4">Date</th>
+                            <th class="px-6 py-4">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-50 text-sm">
+                        <tr>
+                            <td class="px-6 py-4 font-bold">Tech Fest 2026</td>
+                            <td class="px-6 py-4">April 02</td>
+                            <td class="px-6 py-4"><span class="text-green-600 font-bold">Confirmed</span></td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-bold">Music Night</td>
+                            <td class="px-6 py-4">April 05</td>
+                            <td class="px-6 py-4"><span class="text-yellow-600 font-bold">Pending</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="view-profile" class="content-view hidden">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 max-w-2xl">
+                <div class="flex items-center space-x-6 mb-8">
+                    <div class="h-24 w-24 rounded-full bg-blue-600 flex items-center justify-center text-white text-3xl font-bold">PK</div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-800">Pratyush Kumar</h3>
+                        <p class="text-slate-500">Computer Science Engineering</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Roll Number</label>
+                        <p class="text-slate-700 font-medium">2026CS101</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Email</label>
+                        <p class="text-slate-700 font-medium">pratyush@college.edu</p>
+                    </div>
+                </div>
+                <button class="mt-8 bg-slate-100 text-slate-600 px-6 py-2 rounded-lg font-bold hover:bg-slate-200 transition">Edit Profile</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showView(viewName) {
+            const views = document.querySelectorAll('.content-view');
+            views.forEach(v => v.classList.add('hidden'));
+
+            const buttons = document.querySelectorAll('.sidebar-link');
+            buttons.forEach(b => b.classList.remove('active'));
+
+            document.getElementById('view-' + viewName).classList.remove('hidden');
+            document.getElementById('btn-' + viewName).classList.add('active');
+
+            const title = document.getElementById('view-title');
+            const subtitle = document.getElementById('view-subtitle');
+
+            if(viewName === 'dashboard') {
+                title.innerText = "Welcome, Student 👋";
+                subtitle.innerText = "Check out what's happening on campus today.";
+            } else if(viewName === 'all-events') {
+                title.innerText = "Campus Events";
+                subtitle.innerText = "Browse and register for all upcoming activities.";
+            } else if(viewName === 'my-events') {
+                title.innerText = "My Registrations";
+                subtitle.innerText = "Keep track of the events you have joined.";
+            } else if(viewName === 'profile') {
+                title.innerText = "My Profile";
+                subtitle.innerText = "Manage your personal information and settings.";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dance Club Admin | College Events</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <div class="fixed left-0 top-0 h-full w-64 bg-indigo-900 text-white p-6 flex flex-col">
+        <h1 class="text-2xl font-bold mb-10 flex items-center">
+            <i class="fas fa-bolt mr-3 text-yellow-400"></i> RhythmAdmin
+        </h1>
+        <nav class="space-y-4 flex-1">
+            <button onclick="showPage('management')" id="btn-management" class="nav-btn active-nav w-full text-left p-3 rounded hover:bg-indigo-800 transition flex items-center">
+                <i class="fas fa-calendar-plus mr-3"></i> Event Management
+            </button>
+            <button onclick="showPage('analytics')" id="btn-analytics" class="nav-btn w-full text-left p-3 rounded hover:bg-indigo-800 transition flex items-center">
+                <i class="fas fa-chart-line mr-3"></i> Analytics & History
+            </button>
+            <button onclick="showPage('members')" id="btn-members" class="nav-btn w-full text-left p-3 rounded hover:bg-indigo-800 transition flex items-center">
+                <i class="fas fa-users mr-3"></i> Member List
+            </button>
+            <button onclick="showPage('profile')" id="btn-profile" class="nav-btn w-full text-left p-3 rounded hover:bg-indigo-800 transition flex items-center border-t border-indigo-800 pt-6 mt-4">
+                <i class="fas fa-cog mr-3"></i> Club Profile
+            </button>
+        </nav>
+
+        <!-- ✅ Logout → back to login.html -->
+        <a href="login.html" class="flex items-center p-3 rounded text-red-300 hover:bg-red-900/30 transition mt-4">
+            <i class="fas fa-sign-out-alt mr-3"></i> Logout
+        </a>
+    </div>
+
+    <div class="ml-64 p-8">
+        
+        <header class="flex justify-between items-center mb-8">
+            <div>
+                <h2 id="page-title" class="text-3xl font-bold text-gray-800">Event Management</h2>
+            </div>
+            <button onclick="toggleModal(true)" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-700 shadow-lg transition transform hover:scale-105 active:scale-95">
+                <i class="fas fa-plus mr-2"></i> Create New Event
+            </button>
+        </header>
+
+        <!-- MANAGEMENT PAGE -->
+        <div id="management-page" class="space-y-6">
+            <h3 class="text-xl font-semibold text-gray-700">Active Activities</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-sm border p-5 hover:shadow-md transition border-l-4 border-l-indigo-500">
+                    <div class="h-32 bg-purple-100 rounded-lg mb-4 flex items-center justify-center">
+                        <i class="fas fa-music text-purple-500 text-3xl"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-800">Hip Hop Workshop</h4>
+                    <p class="text-sm text-gray-500 mb-4">Date: Oct 15 | Venue: Auditorium B</p>
+                    <div class="flex justify-between">
+                        <button class="text-indigo-600 font-medium text-sm">Edit Details</button>
+                        <button class="text-red-500 font-medium text-sm">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ANALYTICS PAGE -->
+        <div id="analytics-page" class="hidden space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="md:col-span-2 bg-white p-6 rounded-xl shadow-sm border">
+                    <h3 class="font-bold mb-4">Registration Response</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium">Hip Hop Workshop</span>
+                                <span class="text-sm font-medium">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-indigo-600 h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium">Salsa Night</span>
+                                <span class="text-sm font-medium">40%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-pink-500 h-2.5 rounded-full" style="width: 40%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-indigo-900 text-white p-6 rounded-xl shadow-sm flex flex-col justify-center text-center">
+                    <p class="text-indigo-200 uppercase text-xs font-bold tracking-widest">Total Engagement</p>
+                    <h4 class="text-5xl font-black mt-2">1,240</h4>
+                    <p class="text-sm text-indigo-300 mt-2">+12% from last month</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50 border-b">
+                        <tr>
+                            <th class="px-6 py-4 font-semibold text-gray-700">Past Activity</th>
+                            <th class="px-6 py-4 font-semibold text-gray-700">Date</th>
+                            <th class="px-6 py-4 font-semibold text-gray-700">Attendees</th>
+                            <th class="px-6 py-4 font-semibold text-gray-700">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y">
+                        <tr>
+                            <td class="px-6 py-4">Contemporary Basics</td>
+                            <td class="px-6 py-4 text-gray-500">Aug 20, 2025</td>
+                            <td class="px-6 py-4 text-gray-500">45</td>
+                            <td class="px-6 py-4"><span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold">Completed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- MEMBERS PAGE -->
+        <div id="members-page" class="hidden space-y-6">
+            <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                <div class="p-4 border-b bg-gray-50 flex justify-between items-center">
+                    <h3 class="font-bold text-gray-700">Club Members (2026 Batch)</h3>
+                    <input type="text" placeholder="Search members..." class="border rounded-lg px-4 py-2 text-sm focus:outline-indigo-500 outline-none">
+                </div>
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50 border-b text-xs uppercase text-gray-500 font-bold">
+                        <tr>
+                            <th class="px-6 py-4">Name</th>
+                            <th class="px-6 py-4">Specialization</th>
+                            <th class="px-6 py-4">Status</th>
+                            <th class="px-6 py-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y">
+                        <tr>
+                            <td class="px-6 py-4 font-medium">Rahul Sharma</td>
+                            <td class="px-6 py-4 text-gray-600">Breakdance</td>
+                            <td class="px-6 py-4"><span class="text-green-600 text-xs font-bold">● Active</span></td>
+                            <td class="px-6 py-4 text-indigo-600 cursor-pointer font-medium hover:underline">View Profile</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PROFILE PAGE -->
+        <div id="profile-page" class="hidden space-y-6">
+            <div class="bg-white rounded-xl shadow-sm border p-8 max-w-4xl">
+                <h3 class="text-xl font-bold text-gray-800 mb-6">Edit Public Club Information</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600 mb-1">Club Name</label>
+                            <input type="text" value="The Rhythm Dance Club" class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600 mb-1">About the Club (Student View)</label>
+                            <textarea rows="4" class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 outline-none">We are the premier dance organization on campus, specializing in Hip-Hop, Contemporary, and Classical styles. Open to all skill levels!</textarea>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600 mb-1"><i class="fab fa-instagram mr-2"></i> Instagram URL</label>
+                            <input type="text" placeholder="instagram.com/rhythm_dance" class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600 mb-1"><i class="fab fa-youtube mr-2"></i> YouTube Channel</label>
+                            <input type="text" placeholder="youtube.com/rhythm_dance" class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600 mb-1">Club Logo / Display Image</label>
+                            <div class="mt-1 flex items-center space-x-4">
+                                <div class="h-16 w-16 rounded-full bg-gray-200 flex items-center justify-center text-gray-400">
+                                    <i class="fas fa-image text-2xl"></i>
+                                </div>
+                                <button class="bg-gray-100 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200">Change Image</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 pt-6 border-t flex justify-end">
+                    <button onclick="alert('Profile Updated Successfully!')" class="bg-indigo-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-indigo-700 shadow-md transition">
+                        Update Student Dashboard Info
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CREATE EVENT MODAL -->
+    <div id="event-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-2xl w-full max-w-md p-8 shadow-2xl transform transition-all">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Create New Event</h3>
+                <button onclick="toggleModal(false)" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Event Name</label>
+                    <input type="text" placeholder="e.g. Jazz Night" class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Date</label>
+                    <input type="date" class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Venue</label>
+                    <input type="text" placeholder="Auditorium A" class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+                <div class="pt-4 flex gap-3">
+                    <button type="button" onclick="handleSave()" class="flex-1 bg-indigo-600 text-white font-bold py-3 rounded-lg hover:bg-indigo-700 transition">Publish Event</button>
+                    <button type="button" onclick="toggleModal(false)" class="flex-1 bg-gray-100 text-gray-600 font-bold py-3 rounded-lg hover:bg-gray-200 transition">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .active-nav { background: rgba(255,255,255,0.15); border-left: 3px solid #818cf8; }
+    </style>
+
+    <script>
+        function showPage(page) {
+            const pages = ['management', 'analytics', 'members', 'profile'];
+            pages.forEach(p => {
+                document.getElementById(p + '-page').classList.add('hidden');
+                document.getElementById('btn-' + p).classList.remove('active-nav');
+            });
+
+            document.getElementById(page + '-page').classList.remove('hidden');
+            document.getElementById('btn-' + page).classList.add('active-nav');
+
+            const titles = {
+                management: 'Event Management',
+                analytics: 'Analytics & History',
+                members: 'Member List',
+                profile: 'Club Profile Settings'
+            };
+            document.getElementById('page-title').innerText = titles[page];
+        }
+
+        function toggleModal(show) {
+            document.getElementById('event-modal').classList.toggle('hidden', !show);
+        }
+
+        function handleSave() {
+            alert("Success! The event card is now live on the student dashboard.");
+            toggleModal(false);
+        }
+    </script>
+</body>
+</html>
